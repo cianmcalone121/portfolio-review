@@ -6,12 +6,12 @@ document.querySelector("form").onsubmit = async event => {
   button.disabled = true;
   status.textContent = "Opening portfolio…";
   try {
-    const response = await fetch("portfolio-dec02.enc");
+    const response = await fetch("portfolio-sprig.enc");
     if (!response.ok) throw Error("download");
     const encrypted = bytes(await response.text());
     const material = await crypto.subtle.importKey("raw",new TextEncoder().encode(document.querySelector("input").value),"PBKDF2",false,["deriveKey"]);
     const key = await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes("uKRit3m8fFnj8QgF+8JAOQ=="),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const html = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes("2Gb1xgTVGQAH/nsR")},key,encrypted);
+    const html = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes("QBET6lKhZBU8e2AE")},key,encrypted);
     document.open(); document.write(new TextDecoder().decode(html)); document.close();
   } catch (err) {
     status.textContent = err.name === "OperationError" ? "That password didn’t unlock the portfolio. Please try again." : "The portfolio could not load. Please try again.";
